@@ -15,11 +15,9 @@ function formatBytes(bytes: number) {
 }
 
 export function PaymentVerifyPage({
-  amountLabel,
   userIdentifier,
   hideHeader = false,
 }: {
-  amountLabel: string
   userIdentifier: string
   hideHeader?: boolean
 }) {
@@ -77,7 +75,6 @@ export function PaymentVerifyPage({
           </p>
 
           <div className="mt-5 rounded-xl border border-[#f2dfac] bg-[#fffaf0] p-4 text-sm text-[#8a6410]">
-            <p className="font-extrabold">Amount paid: {amountLabel}</p>
             <p className="mt-1">Account: {userIdentifier}</p>
           </div>
 

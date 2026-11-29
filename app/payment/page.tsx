@@ -3,10 +3,8 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { requireUser } from '@/lib/session'
-import { getPaymentConfig } from '@/lib/payment-config'
 import { getLatestPaymentForUser } from '@/lib/payments'
 import { accountKey } from '@/lib/users'
-import { PaymentInstructions } from '@/components/pages/payment-page'
 import { PaymentVerifyPage } from '@/components/pages/payment-verify-page'
 
 export const dynamic = 'force-dynamic'
@@ -26,7 +24,6 @@ export default async function PaymentRoute() {
   const latest = await getLatestPaymentForUser(user.id)
   if (latest?.status === 'pending') redirect('/payment/pending')
 
-  const config = getPaymentConfig()
   const identifier = accountKey(user)
 
   return (
@@ -40,19 +37,11 @@ export default async function PaymentRoute() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1100px] px-5 py-10 lg:py-14">
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
-          <PaymentInstructions
-            user={{ name: user.name, email: user.email, phone: user.phone }}
-            config={config}
-            rejectedReason={latest?.status === 'rejected' ? latest.reason : null}
-          />
-          <PaymentVerifyPage
-            amountLabel={config.amountLabel}
-            userIdentifier={identifier}
-            hideHeader
-          />
-        </div>
+      <div className="mx-auto max-w-[900px] px-5 py-10 lg:py-14">
+        <PaymentVerifyPage
+          userIdentifier={identifier}
+          hideHeader
+        />
       </div>
     </main>
   )
