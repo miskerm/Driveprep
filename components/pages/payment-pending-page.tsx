@@ -19,11 +19,9 @@ function formatDate(value: string | null) {
 export function PaymentPendingPage({
   user,
   payment,
-  amountLabel,
 }: {
   user: { name: string; email: string | null; phone: string | null }
   payment: PaymentRecord | null
-  amountLabel: string
 }) {
   const rejected = payment?.status === 'rejected'
   const identifier = user.email || user.phone || '—'
@@ -69,10 +67,6 @@ export function PaymentPendingPage({
             <div className="flex items-center justify-between gap-3 border-b border-[#edf0ef] py-3">
               <dt className="text-sm font-semibold text-[#607477]">Account</dt>
               <dd className="break-words text-sm font-extrabold">{identifier}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-3 border-b border-[#edf0ef] py-3">
-              <dt className="text-sm font-semibold text-[#607477]">Amount</dt>
-              <dd className="text-sm font-extrabold">{amountLabel}</dd>
             </div>
             <div className="flex items-center justify-between gap-3 border-b border-[#edf0ef] py-3">
               <dt className="text-sm font-semibold text-[#607477]">Reference</dt>
